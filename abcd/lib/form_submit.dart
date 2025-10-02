@@ -38,7 +38,7 @@ class form_submit extends StatelessWidget {
                 keyboardType: TextInputType.numberWithOptions(),
                 validator: (value){
                   if(value!.isEmpty || value==null){
-                    "Please Enter your Email";
+                    return "Please Enter your Email";
                   }
                   else{
                     return null;
@@ -63,7 +63,7 @@ class form_submit extends StatelessWidget {
                 controller: password,
                 validator: (value){
                   if(value!.isEmpty || value==null){
-                      "Please Enter your Password";
+                      return "Please Enter your Password";
                   }
                   else{
                     return null;
@@ -89,8 +89,9 @@ class form_submit extends StatelessWidget {
                   ),
                 ),
                 onPressed: (){
-                  if(formkey.currentState!.validate()){}
+                  if(formkey.currentState!.validate()){
                   Navigator.push(context, MaterialPageRoute(builder: (context)=>profile1()));
+                  }
                 },
                 child: Text("SUBMIT",
                   style: TextStyle(
